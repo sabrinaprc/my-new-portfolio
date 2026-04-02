@@ -8,9 +8,8 @@ export default function Experience() {
       company: "University of California, Irvine",
       location: "Irvine, CA",
       period: "Present",
-      description: "Conducting AI/ML research with a focus on neuro-vector-symbolic architectures (NVSA), Vision Transformers, and visual reasoning/detection tasks. My role centers on testing and validating model pipelines, running experiments on large-scale datasets (e.g., RAVEN), and supporting the integration of symbolic reasoning with deep learning. More updates coming soon!",
-      achievements: [ "Pytorch"
-      ]
+      description: "Researched neuro-vector-symbolic architectures (NVSA) and Vision Transformers, running experiments on large-scale datasets (e.g., RAVEN) and supporting integration of symbolic reasoning with deep learning. Later contributed to HDEvent-Net, a hyperdimensional computing-based GNN for event-based vision data, generating attributes for the UCF-Crime dataset, analyzing knowledge graph structures, and tuning hyperparameters to improve model performance.",
+      achievements: ["PyTorch", "Graph Neural Networks", "Hyperdimensional Computing", "Vision Transformers", "Data Analysis"]
     },
     {
       title: "Deep Learning Researcher",

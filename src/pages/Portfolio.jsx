@@ -106,7 +106,7 @@ useEffect(() => {
         Developer
         <br />
         <span className="text-black font-bold font-inter">
-          in progess. 
+          Under Construction.
         </span>
       </div>
     </div>
