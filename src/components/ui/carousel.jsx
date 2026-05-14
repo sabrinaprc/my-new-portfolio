@@ -40,11 +40,11 @@ export default function PhotoCarousel({ images, visibleCount = 3, speed = 60 }) 
               width: `${duplicatedImages.length * imageWidth}px`,
             }}
           >
-            {duplicatedImages.map((src, idx) => (
+            {duplicatedImages.map((item, idx) => (
               <img
                 key={idx}
-                src={src}
-                alt={`carousel-${idx % images.length}`}
+                src={typeof item === 'string' ? item : item.src}
+                alt={typeof item === 'string' ? `photo-${idx % images.length}` : item.alt}
                 className="w-80 h-64 object-cover rounded-xl shadow-lg flex-shrink-0"
                 draggable={false}
               />

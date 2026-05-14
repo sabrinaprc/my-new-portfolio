@@ -1,113 +1,152 @@
 import React from 'react';
-import { Briefcase, Calendar, MapPin } from 'lucide-react';
+import { MapPin } from 'lucide-react';
+
+const experiences = [
+  {
+    period: ["Apr 2026", "now"],
+    role: "Undergraduate Research Assistant",
+    org: "Biointelligence Lab, UC Irvine",
+    location: "Irvine, CA",
+    isNew: true,
+    description:
+      "Building an end-to-end ML pipeline in Python using transformer-based feature extractors including PepBERT and ESM2. Automated data preprocessing and evaluation workflows; benchmarked models via 5-fold cross-validation, achieving 93.5% accuracy.",
+    tags: [
+      { label: "PyTorch", accent: true },
+      { label: "HuggingFace Transformers", accent: true },
+      { label: "PepBERT / ESM2" },
+      { label: "ML pipelines" },
+      { label: "Cross-validation" },
+    ],
+  },
+  {
+    period: ["Jun 2025", "now"],
+    role: "Undergraduate Research Assistant",
+    org: "BiasLab, UC Irvine",
+    location: "Irvine, CA",
+    description:
+      "Contributed to a full-stack research system processing multimodal video and sensor data end-to-end. Wrote Python data pipelines to generate and analyze structured dataset attributes at scale; produced visualizations and figures for a paper submitted to the Design Automation Conference.",
+    tags: [
+      { label: "Graph Neural Networks", accent: true },
+      { label: "Hyperdimensional Computing", accent: true },
+      { label: "Data pipelines" },
+      { label: "Vision Transformers" },
+    ],
+  },
+  {
+    period: ["Sep 2023", "Apr 2025"],
+    role: "Learning Assistant — Python",
+    org: "Donald Bren School of ICS, UC Irvine",
+    location: "Irvine, CA",
+    description:
+      "Mentored 100+ students in Python across multiple quarters, guiding improvements in debugging, OOP, and modular design. Reviewed code and delivered structured written feedback on correctness, style, and edge-case handling.",
+    tags: [
+      { label: "Python" },
+      { label: "Teaching" },
+      { label: "Code review" },
+      { label: "Curriculum" },
+    ],
+  },
+  {
+    period: ["Jun 2024", "Aug 2024"],
+    role: "Undergraduate Research Assistant",
+    org: "Universidad Carlos III de Madrid (UC3M)",
+    location: "Madrid, Spain",
+    description:
+      "Built Python systems to evaluate neural network performance for low-radiation imaging; automated end-to-end functional tests. Identified and resolved bugs throughout the validation workflow and documented procedures and results for an international research team.",
+    tags: [
+      { label: "PyTorch", accent: true },
+      { label: "TensorFlow", accent: true },
+      { label: "Neural networks" },
+      { label: "X-ray imaging" },
+      { label: "Evolutionary computation" },
+    ],
+  },
+];
 
 export default function Experience() {
-  const experiences = [
-    {
-      title: "Undergraduate Research Assistant – BiasLab",
-      company: "University of California, Irvine",
-      location: "Irvine, CA",
-      period: "Present",
-      description: "Researched neuro-vector-symbolic architectures (NVSA) and Vision Transformers, running experiments on large-scale datasets (e.g., RAVEN) and supporting integration of symbolic reasoning with deep learning. Later contributed to HDEvent-Net, a hyperdimensional computing-based GNN for event-based vision data, generating attributes for the UCF-Crime dataset, analyzing knowledge graph structures, and tuning hyperparameters to improve model performance.",
-      achievements: ["PyTorch", "Graph Neural Networks", "Hyperdimensional Computing", "Vision Transformers", "Data Analysis"]
-    },
-    {
-      title: "Deep Learning Researcher",
-      company: "Universidad Carlos III de Madrid (UC3M)",
-      location: "Madrid, Spain",
-      period: "Summer 2024",
-      description: "Researched evolutionary computation and neural networks for low-radiation imaging under Prof. Francisco Javier García Blas. Built neural models using PyTorch and TensorFlow for animal X-ray generation.",
-      achievements: [
-        "Independently led implementation of imaging models",
-        "Reported weekly findings to international research team",
-        "Enhanced X-ray reconstruction with reduced radiation"
-      ]
-    },
-    {
-      title: "Learning Assistant – Lower Division Python Programming",
-      company: "University of California, Irvine",
-      location: "Irvine, CA",
-      period: "2023 – 2025",
-      description: "Supported instruction for Python programming course. Guided students through debugging, coding assignments, and programming concepts in labs and office hours.",
-      achievements: [
-        "Mentored 100+ students across multiple quarters",
-        "Led code walkthroughs and peer-learning sessions",
-        "Collaborated with professors and TAs to improve curriculum"
-      ]
-    },
-    {
-      title: "Brand Ambassador/Sales Associate",
-      company: "Aerie",
-      location: "Vancouver, BC",
-      period: "2022 – 2023",
-      description: "Represented Aerie’s body positivity brand mission. Engaged with customers in a retail setting to promote and sell the company's clothing, accessories, and ensured store upkeep.",
-      achievements: [
-        "Increased campus engagement through events",
-        "Managed personal and team brand outreach",
-        "Promoted brand values across multiple platforms"
-      ]
-    }
-  ];
-
   return (
-    <div className="min-h-screen flex items-center justify-center px-6 py-20 bg-white">
-      <div className="max-w-4xl mx-auto">
-        <div className="text-center mb-16">
-          <h2 className="text-5xl md:text-6xl font-extrabold mb-6 font-inter">
-            Experience (so far...)
-          </h2>
-          <p className="text-xl text-blue-800 max-w-2xl mx-auto font-inter font-semibold">
-            My journey across research, teaching, and creative development.
+    <div className="min-h-screen px-6 py-20 bg-white" style={{ fontFamily: "'DM Sans', sans-serif" }}>
+
+      <div className="max-w-3xl mx-auto">
+        {/* Header */}
+        <div className="mb-12">
+          <p className="text-xs uppercase tracking-widest text-gray-400 mb-3">
+            Work &amp; research
           </p>
+          <h2 className="dm-serif" style={{ fontSize: '42px', marginBottom: '0.5rem' }}>
+            Experience <em className="dm-serif-italic">(so far...)</em>
+          </h2>
         </div>
-        <div className="relative pl-12">
-          {/* Timeline line */}
-          <div className="absolute left-10 top-0 bottom-0 w-px bg-gradient-to-b from-blue-200 via-blue-100 to-transparent hidden md:block" />
 
-          <div className="space-y-8">
-            {experiences.map((exp, index) => (
-              <div key={exp.title} className="relative">
-                {/* Timeline dot */}
-                <div className="absolute left-6 top-8 -translate-x-10 w-4 h-4 bg-gradient-to-r from-blue-500 to-blue-300 rounded-full border-2 border-white shadow-md hidden md:block" />
-                
-                <div className="md:ml-12 border-none shadow-lg hover:shadow-xl transition-all duration-300 bg-blue-50/70 backdrop-blur-sm rounded-lg">
-                  <div className="p-8">
-                    <div className="flex flex-col md:flex-row md:items-center md:justify-between mb-4">
-                      <div>
-                        <h3 className="text-2xl font-semibold text-blue-900 mb-1 font-inter">{exp.title}</h3>
-                        <div className="flex items-center text-blue-700 font-medium">
-                          <Briefcase className="w-4 h-4 mr-2" />
-                          {exp.company}
-                        </div>
-                      </div>
-                      <div className="flex flex-col md:items-end mt-2 md:mt-0 text-sm text-blue-500">
-                        <div className="flex items-center mb-1">
-                          <Calendar className="w-4 h-4 mr-1" />
-                          {exp.period}
-                        </div>
-                        <div className="flex items-center">
-                          <MapPin className="w-4 h-4 mr-1" />
-                          {exp.location}
-                        </div>
-                      </div>
-                    </div>
+        {/* Timeline */}
+        <div className="divide-y divide-gray-100">
+          {experiences.map((exp) => (
+            <div
+              key={exp.role + exp.org}
+              className="grid gap-x-6 py-8"
+              style={{ gridTemplateColumns: '90px 1fr' }}
+            >
+              {/* Year column */}
+              <div className="text-xs text-gray-400 leading-relaxed pt-1">
+                {exp.period[0]}
+                <br />— {exp.period[1]}
+              </div>
 
-                    <p className="text-blue-800 leading-relaxed mb-4 font-inter">
-                      {exp.description}
-                    </p>
-
-                    <div className="flex flex-wrap gap-2">
-                      {exp.achievements.map((achievement, i) => (
-                        <span key={i} className="text-sm bg-blue-100 text-blue-900 px-3 py-1 rounded-full font-inter">
-                          {achievement}
+              {/* Content column */}
+              <div className="flex flex-col gap-2">
+                {/* Top row */}
+                <div className="flex items-start justify-between gap-3 flex-wrap">
+                  <div>
+                    <div className="dm-serif" style={{ fontSize: '18px', color: '#111' }}>
+                      {exp.role}
+                      {exp.isNew && (
+                        <span
+                          className="inline-block text-xs font-medium tracking-wider uppercase ml-2 px-2 py-0.5 rounded-full align-middle"
+                          style={{
+                            fontSize: '10px',
+                            background: '#dcfce7',
+                            color: '#15803d',
+                          }}
+                        >
+                          new
                         </span>
-                      ))}
+                      )}
                     </div>
+                    <div className="text-sm text-gray-500 mt-0.5">{exp.org}</div>
+                  </div>
+                  <div className="flex items-center text-xs text-gray-400 whitespace-nowrap pt-1">
+                    <MapPin className="w-3 h-3 mr-1" />
+                    {exp.location}
                   </div>
                 </div>
+
+                {/* Description */}
+                <p className="text-sm text-gray-500 leading-relaxed font-light max-w-xl">
+                  {exp.description}
+                </p>
+
+                {/* Tags */}
+                <div className="flex flex-wrap gap-1.5 mt-1">
+                  {exp.tags.map((tag) => (
+                    <span
+                      key={tag.label}
+                      className="text-xs px-2.5 py-1 rounded-full"
+                      style={
+                        tag.accent
+                          ? { background: '#dbeafe', color: '#1d4ed8' }
+                          : {
+                              border: '0.5px solid #e5e7eb',
+                              color: '#6b7280',
+                            }
+                      }
+                    >
+                      {tag.label}
+                    </span>
+                  ))}
+                </div>
               </div>
-            ))}
-          </div>
+            </div>
+          ))}
         </div>
       </div>
     </div>

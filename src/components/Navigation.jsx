@@ -28,7 +28,7 @@ export default function Navigation({ currentSection, onSectionChange }) {
         initial={{ opacity: 0, y: -20 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ delay: 0.2, duration: 0.6 }}
-        className="w-full bg-transparent"
+        className="w-full bg-transparent" style={{ fontFamily: "'DM Sans', sans-serif" }}
       >
         <div className="w-full max-w-none mx-auto flex items-center justify-between px-1 py-2">
           {navItems.map((item) => (
@@ -37,7 +37,7 @@ export default function Navigation({ currentSection, onSectionChange }) {
               variant="ghost"
               size="sm"
               onClick={() => onSectionChange(item.id)}
-              className={`px-4 py-2 rounded-none font-inter font-medium text-black bg-transparent transition-all duration-200 ${
+              className={`px-4 py-2 rounded-none font-medium text-black bg-transparent transition-all duration-200 ${
                 currentSection === item.id
                   ? 'underline underline-offset-8'
                   : 'hover:bg-slate-100'
@@ -75,7 +75,7 @@ export default function Navigation({ currentSection, onSectionChange }) {
                 onSectionChange(item.id);
                 setIsOpen(false);
               }}
-              className={`w-full justify-center px-6 py-4 rounded-none font-inter font-medium text-black bg-transparent border-b border-slate-100 last:border-b-0 ${
+              className={`w-full justify-center px-6 py-4 rounded-none font-medium text-black bg-transparent border-b border-slate-100 last:border-b-0 ${
                 currentSection === item.id ? 'underline underline-offset-8' : 'hover:bg-slate-100'
               }`}
             >

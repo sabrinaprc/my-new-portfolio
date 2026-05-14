@@ -84,7 +84,7 @@ useEffect(() => {
               />
             </section>
             
-            <section id="about" className="min-h-screen">
+            <section id="about">
               <About />
             </section>
             
@@ -102,12 +102,10 @@ useEffect(() => {
           </div>
         </div>
       )}
-      <div className="bg-white font-inter font-bold text-5xl tracking-tight p-8 rounded-xl shadow-lg">
-        Developer
-        <br />
-        <span className="text-black font-bold font-inter">
-          Under Construction.
-        </span>
+      <div className="bg-slate-900 px-6 py-8 border-t border-slate-800" style={{ fontFamily: "'DM Sans', sans-serif" }}>
+        <p className="text-slate-600 text-sm text-center">
+          © 2026 Sabrina Park · Developer under construction 🚧
+        </p>
       </div>
     </div>
   );

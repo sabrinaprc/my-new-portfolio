@@ -1,43 +1,47 @@
 import React from 'react';
 import { motion } from 'framer-motion';
-import { Github, Linkedin, Twitter, Mail } from 'lucide-react';
 
-export default function Contact() {
-const socialLinks = [
-  { icon: Github, href: "https://github.com/sabrinaprc", label: "GitHub" },
-  { icon: Linkedin, href: "https://www.linkedin.com/in/sabrina-park12", label: "LinkedIn" },
-  { icon: Mail, href: "mailto:sabrinapark710@gmail.com", label: "Email" }
+const links = [
+  { platform: "GitHub",   handle: "sabrinaprc",               href: "https://github.com/sabrinaprc" },
+  { platform: "LinkedIn", handle: "sabrina-park12",           href: "https://www.linkedin.com/in/sabrina-park12" },
+  { platform: "Email",    handle: "sabrinapark710@gmail.com", href: "mailto:sabrinapark710@gmail.com" },
 ];
 
+export default function Contact() {
   return (
-    <motion.div
-  initial={{ opacity: 0, y: 50 }}
-  whileInView={{ opacity: 1, y: 0 }}
-  transition={{ duration: 0.8 }}
-  viewport={{ once: true }}
-  className="flex justify-center items-center py-8 bg-white"
->
-  <div className="w-full mx-4 rounded-3xl bg-slate-900 py-8 px-2 flex flex-col items-center">
-    <h2 className="text-5xl md:text-6xl font-extrabold font-inter text-white mb-10">
-      Let's Connect!
-    </h2>
-    <div className="flex gap-8 flex-wrap justify-center">
-      {socialLinks.map((social) => (
-        <motion.a
-          key={social.label}
-          href={social.href}
-          whileHover={{ scale: 1.1 }}
-          whileTap={{ scale: 0.95 }}
-          className="w-20 h-20 bg-blue-200 hover:bg-blue-300 rounded-full flex items-center justify-center text-white transition-all duration-300"
-          aria-label={social.label}
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <social.icon className="w-10 h-10" />
-        </motion.a>
-      ))}
+    <div style={{ fontFamily: "'DM Sans', sans-serif" }} className="px-6 py-10 bg-gray-50">
+      <div className="max-w-3xl mx-auto">
+
+        <div className="flex items-center justify-between mb-6">
+          <h2 className="dm-serif" style={{ fontSize: '32px' }}>
+            Let's <em className="dm-serif-italic">connect.</em>
+          </h2>
+          <p className="text-xs text-gray-400 font-light text-right max-w-[160px] leading-relaxed">
+            Open to research, internships, and good conversations.
+          </p>
+        </div>
+
+        <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
+          {links.map(({ platform, handle, href }) => (
+            <motion.a
+              key={platform}
+              href={href}
+              target={href.startsWith('mailto') ? undefined : '_blank'}
+              rel="noopener noreferrer"
+              whileHover={{ backgroundColor: '#f9f9f9' }}
+              className="border border-gray-100 rounded-xl p-4 flex items-center justify-between no-underline transition-colors duration-150 hover:border-gray-300"
+              style={{ color: 'inherit', textDecoration: 'none' }}
+            >
+              <div>
+                <div className="text-xs uppercase tracking-widest text-gray-400 mb-0.5">{platform}</div>
+                <div className="text-sm font-medium text-gray-800">{handle}</div>
+              </div>
+              <span className="text-gray-400 text-base">↗</span>
+            </motion.a>
+          ))}
+        </div>
+
+      </div>
     </div>
-  </div>
-</motion.div>
   );
 }
