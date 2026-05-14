@@ -19,7 +19,7 @@ const [currentSection, setCurrentSection] = useState('hero');
 useEffect(() => {
   const widenDuration = 600;
   const bounceDuration = 1000;
-  const totalDuration = widenDuration + bounceDuration + 400; // optional pause
+  const totalDuration = widenDuration + bounceDuration + 900;
 
   const bounceTimer = setTimeout(() => {
     setStartBounce(true);
@@ -50,21 +50,14 @@ useEffect(() => {
         {showNamePopup && (
           <motion.div
             key="popup"
-            initial={{ opacity: 0, scaleX: 1, scaleY: 1 }}
-            animate={{
-              opacity: [0, 1, 1],
-              scaleX: [1, 1, 1.2],
-              scaleY: [1, 1, 1.2],
-            }}
-            transition={{
-              opacity: { duration: 0.7, times: [0, 0.3, 1] },
-              scaleX: { duration: 1.5, times: [0, 0.5, 1], ease: "easeOut" },
-              scaleY: { duration: 1.5, times: [0, 0.5, 1], ease: "easeOut" },
-            }}
-            className="fixed inset-0 z-50 flex items-center justify-center bg-white origin-center"
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            transition={{ duration: 1.2, ease: "easeInOut" }}
+            className="fixed inset-0 z-50 flex items-center justify-center bg-white"
           >
-            <h1 className="w-full text-[clamp(3rem,12vw,20rem)] font-extrabold font-inter tracking-tight text-black text-center">
-              SABRINA PARK
+            <h1 style={{ fontFamily: "'DM Serif Display', serif", fontSize: 'clamp(56px, 10vw, 130px)', fontWeight: 400, lineHeight: 1, color: '#111' }}>
+              Sabrina<br /><em style={{ fontStyle: 'italic', color: '#888' }}>Park.</em>
             </h1>
           </motion.div>
         )}
@@ -72,36 +65,37 @@ useEffect(() => {
 
 
       {/* Main Content */}
-      {!showNamePopup && (
-        <div className="relative">
+      <motion.div
+        className="relative"
+        initial={{ opacity: 0 }}
+        animate={{ opacity: showNamePopup ? 0 : 1 }}
+        transition={{ duration: 1.2, ease: "easeInOut" }}
+      >
           {/* <Navigation currentSection={currentSection} onSectionChange={scrollToSection} /> */}
-          <div className="relative">
-            <section id="hero" className="min-h-screen">
-              <Hero
-                onScrollToNext={() => scrollToSection('about')}
-                currentSection={currentSection}
-                onSectionChange={scrollToSection}
-              />
-            </section>
-            
-            <section id="about">
-              <About />
-            </section>
-            
-            <section id="projects" className="min-h-screen">
-              <Projects />
-            </section>
-            
-            <section id="experience" className="min-h-screen">
-              <Experience />
-            </section>
-            
-            <section id="contact">
-              <Contact />
-            </section>
-          </div>
-        </div>
-      )}
+        <section id="hero" className="min-h-screen">
+          <Hero
+            onScrollToNext={() => scrollToSection('about')}
+            currentSection={currentSection}
+            onSectionChange={scrollToSection}
+          />
+        </section>
+
+        <section id="about">
+          <About />
+        </section>
+
+        <section id="projects" className="min-h-screen">
+          <Projects />
+        </section>
+
+        <section id="experience" className="min-h-screen">
+          <Experience />
+        </section>
+
+        <section id="contact">
+          <Contact />
+        </section>
+      </motion.div>
       <div className="bg-slate-900 px-6 py-8 border-t border-slate-800" style={{ fontFamily: "'DM Sans', sans-serif" }}>
         <p className="text-slate-600 text-sm text-center">
           © 2026 Sabrina Park · Developer under construction 🚧
