@@ -4,7 +4,7 @@ import { MapPin } from 'lucide-react';
 const experiences = [
   {
     period: ["Apr 2026", "now"],
-    role: "Undergraduate Research Assistant",
+    role: "Research Assistant",
     org: "Biointelligence Lab, UC Irvine",
     location: "Irvine, CA",
     isNew: true,

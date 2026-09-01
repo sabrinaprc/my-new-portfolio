@@ -95,7 +95,7 @@ export default function Hero({ onScrollToNext, onSectionChange, currentSection }
             Sabrina<br /><em>Park.</em>
           </motion.h1>
           <motion.p variants={fadeUp} className="text-base text-gray-400 font-light leading-relaxed mb-10 max-w-sm">
-            CS student at UC Irvine · AI researcher · full-stack builder. Take a look around.
+            Recent graduate from UC Irvine · AI researcher · full-stack builder. Take a look around.
           </motion.p>
           <motion.div variants={fadeUp}>
             <button className="hero-btn" onClick={onScrollToNext}>
