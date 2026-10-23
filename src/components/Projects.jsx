@@ -111,7 +111,7 @@ function ProjectCard({ project, onClick, index }) {
         {/* category badge */}
         <div className="absolute top-3 left-3">
           <span
-            className="text-xs font-mono px-2.5 py-1 rounded-full"
+            className="text-xs px-2.5 py-1 rounded-full"
             style={{
               background: `${project.accent}22`,
               color: project.accent,
@@ -208,7 +208,7 @@ function Modal({ project, onClose }) {
             />
 
             <span
-              className="text-xs font-mono"
+              className="text-xs"
               style={{ color: project.accent }}
             >
               {project.category}
@@ -220,7 +220,7 @@ function Modal({ project, onClose }) {
 
             {/* tech stack */}
             <div className="mb-6">
-              <p className="text-slate-500 text-xs font-mono uppercase tracking-widest mb-2">
+              <p className="text-slate-500 text-xs uppercase tracking-widest mb-2">
                 Tech Stack
               </p>
               <div className="flex flex-wrap gap-2">
@@ -311,11 +311,11 @@ export default function Projects() {
           <p className="text-xs uppercase tracking-widest text-gray-400 mb-4">
             Selected work
           </p>
-          <h2 className="dm-serif mb-4" style={{ fontSize: '48px' }}>
+          <h2 className="heading mb-4" style={{ fontSize: '48px' }}>
             Projects
           </h2>
           <p className="text-xl text-slate-500">
-            A few things I've built — click any card to see more.
+            Course and side systems around the lab work — click any card to see more.
           </p>
         </motion.div>
 

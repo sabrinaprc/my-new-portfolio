@@ -9,13 +9,13 @@ const experiences = [
     location: "Irvine, CA",
     isNew: true,
     description:
-      "Building an end-to-end ML pipeline in Python using transformer-based feature extractors including PepBERT and ESM2. Automated data preprocessing and evaluation workflows; benchmarked models via 5-fold cross-validation, achieving 93.5% accuracy.",
+      "Building AMP and CPP peptide classifiers. Used t-SNE and exploratory analysis, finetuned HDC and SVM models to raise accuracy, and am now adding a GNN.",
     tags: [
-      { label: "PyTorch", accent: true },
-      { label: "HuggingFace Transformers", accent: true },
-      { label: "PepBERT / ESM2" },
-      { label: "ML pipelines" },
-      { label: "Cross-validation" },
+      { label: "AMP / CPP", accent: true },
+      { label: "t-SNE", accent: true },
+      { label: "HDC" },
+      { label: "SVM" },
+      { label: "GNN" },
     ],
   },
   {
@@ -24,12 +24,11 @@ const experiences = [
     org: "BiasLab, UC Irvine",
     location: "Irvine, CA",
     description:
-      "Contributed to a full-stack research system processing multimodal video and sensor data end-to-end. Wrote Python data pipelines to generate and analyze structured dataset attributes at scale; produced visualizations and figures for a paper submitted to the Design Automation Conference.",
+      "Helped build a video model that flags unusual events. Wrote data pipelines, compared results with other models, and made figures for a DAC paper.",
     tags: [
-      { label: "Graph Neural Networks", accent: true },
-      { label: "Hyperdimensional Computing", accent: true },
+      { label: "Video", accent: true },
       { label: "Data pipelines" },
-      { label: "Vision Transformers" },
+      { label: "DAC" },
     ],
   },
   {
@@ -52,13 +51,10 @@ const experiences = [
     org: "Universidad Carlos III de Madrid (UC3M)",
     location: "Madrid, Spain",
     description:
-      "Built Python systems to evaluate neural network performance for low-radiation imaging; automated end-to-end functional tests. Identified and resolved bugs throughout the validation workflow and documented procedures and results for an international research team.",
+      "Summer internship supporting a team testing models for lower-radiation X-ray imaging.",
     tags: [
-      { label: "PyTorch", accent: true },
-      { label: "TensorFlow", accent: true },
-      { label: "Neural networks" },
-      { label: "X-ray imaging" },
-      { label: "Evolutionary computation" },
+      { label: "Internship" },
+      { label: "Testing" },
     ],
   },
 ];
@@ -73,8 +69,8 @@ export default function Experience() {
           <p className="text-xs uppercase tracking-widest text-gray-400 mb-3">
             Work &amp; research
           </p>
-          <h2 className="dm-serif" style={{ fontSize: '42px', marginBottom: '0.5rem' }}>
-            Experience <em className="dm-serif-italic">(so far...)</em>
+          <h2 className="heading" style={{ fontSize: '42px', marginBottom: '0.5rem' }}>
+            Experience <em className="heading-accent"></em>
           </h2>
         </div>
 
@@ -97,7 +93,7 @@ export default function Experience() {
                 {/* Top row */}
                 <div className="flex items-start justify-between gap-3 flex-wrap">
                   <div>
-                    <div className="dm-serif" style={{ fontSize: '18px', color: '#111' }}>
+                    <div className="heading" style={{ fontSize: '18px', color: '#111' }}>
                       {exp.role}
                       {exp.isNew && (
                         <span

@@ -6,6 +6,7 @@ import { Card, CardContent } from '../components/ui/card';
 
 import Hero from '../components/Hero';
 import About from '../components/About';
+import Research from '../components/Research';
 import Projects from '../components/Projects';
 import Experience from '../components/Experience';
 import Contact from '../components/Contact';
@@ -56,8 +57,8 @@ useEffect(() => {
             transition={{ duration: 1.2, ease: "easeInOut" }}
             className="fixed inset-0 z-50 flex items-center justify-center bg-white"
           >
-            <h1 style={{ fontFamily: "'DM Serif Display', serif", fontSize: 'clamp(56px, 10vw, 130px)', fontWeight: 400, lineHeight: 1, color: '#111' }}>
-              Sabrina<br /><em style={{ fontStyle: 'italic', color: '#888' }}>Park.</em>
+            <h1 style={{ fontSize: 'clamp(56px, 10vw, 130px)', fontWeight: 500, letterSpacing: '-0.03em', lineHeight: 1, color: '#111' }}>
+              Sabrina<br /><em style={{ fontStyle: 'normal', color: '#888' }}>Park.</em>
             </h1>
           </motion.div>
         )}
@@ -92,13 +93,17 @@ useEffect(() => {
           <Experience />
         </section>
 
+        <section id="research">
+          <Research />
+        </section>
+
         <section id="contact">
           <Contact />
         </section>
       </motion.div>
       <div className="bg-slate-900 px-6 py-8 border-t border-slate-800" style={{ fontFamily: "'DM Sans', sans-serif" }}>
         <p className="text-slate-600 text-sm text-center">
-          © 2026 Sabrina Park · Developer under construction 🚧
+          © 2026 Sabrina Park
         </p>
       </div>
     </div>

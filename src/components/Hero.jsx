@@ -7,6 +7,7 @@ const navLinks = [
   { label: "About",      id: "about" },
   { label: "Projects",   id: "projects" },
   { label: "Experience", id: "experience" },
+  { label: "Research",   id: "research" },
   { label: "Contact",    id: "contact" },
 ];
 
@@ -26,14 +27,14 @@ export default function Hero({ onScrollToNext, onSectionChange, currentSection }
     <div style={{ fontFamily: "'DM Sans', sans-serif" }} className="h-screen px-6 py-10 bg-white flex flex-col">
       <style>{`
         .hero-name {
-          font-family: 'DM Serif Display', serif;
           font-size: clamp(72px, 10vw, 130px);
-          font-weight: 400;
+          font-weight: 500;
+          letter-spacing: -0.03em;
           line-height: 1;
           color: #111;
           margin: 0 0 20px;
         }
-        .hero-name em { font-style: italic; color: #888; }
+        .hero-name em { font-style: normal; color: #888; }
         .hero-nav-link {
           font-size: 13px;
           color: #aaa;
@@ -88,15 +89,17 @@ export default function Hero({ onScrollToNext, onSectionChange, currentSection }
           animate="show"
           className="flex flex-col justify-center"
         >
-          <motion.p variants={fadeUp} className="text-xs uppercase tracking-widest text-gray-400 mb-5">
-            Portfolio
-          </motion.p>
           <motion.h1 variants={fadeUp} className="hero-name">
             Sabrina<br /><em>Park.</em>
           </motion.h1>
-          <motion.p variants={fadeUp} className="text-base text-gray-400 font-light leading-relaxed mb-10 max-w-sm">
-            Recent graduate from UC Irvine · AI researcher · full-stack builder. Take a look around.
-          </motion.p>
+          <motion.div variants={fadeUp} className="mb-10 max-w-sm">
+            <p className="text-lg text-gray-700 leading-snug">
+              B.S. Computer Science, UC Irvine
+            </p>
+            <p className="text-xs uppercase tracking-widest text-gray-400 mt-2">
+              Recent grad · Class of 2026
+            </p>
+          </motion.div>
           <motion.div variants={fadeUp}>
             <button className="hero-btn" onClick={onScrollToNext}>
               Explore my work ↗

@@ -2,16 +2,14 @@ import React from 'react';
 
 const facts = [
   { label: "Based in",  value: "Irvine, CA" },
-  { label: "School",    value: "UC Irvine — B.S. CS, Intelligent Systems" },
-  { label: "Research",  value: "Biointelligence Lab & BiasLab, UCI" },
-  { label: "Focus",     value: "ML pipelines, full-stack, ethical AI" },
+  { label: "School",    value: "UC Irvine — B.S. CS, Intelligent Systems, 2026 · Dean's Honor List ×6" },
+  { label: "Labs",      value: "Biointelligence Lab & BiasLab, UCI" },
+  { label: "Focus",     value: "Computational biology, peptide ML" },
   { label: "Languages", value: "English, French" },
-  { label: "GPA",       value: "3.6 — Dean's Honor List ×6" },
-  { label: "Grad",      value: "2026" },
 ];
 
 const tags = [
-  "Full-stack", "AI research", "UI/UX", "PyTorch", "React", "PostgreSQL",
+  "Machine Learning", "Hyperdimensional computing", "PyTorch", "Full-stack",
 ];
 
 export default function About() {
@@ -23,8 +21,8 @@ export default function About() {
         <p className="text-xs uppercase tracking-widest text-gray-400 mb-4">
           About
         </p>
-        <h2 className="dm-serif mb-12" style={{ fontSize: '48px' }}>
-          Hello, I'm <em className="dm-serif-italic">Sabrina.</em>
+        <h2 className="heading mb-12" style={{ fontSize: '48px' }}>
+          Hi I'm <em className="heading-accent">Sabrina!</em>
         </h2>
 
         {/* Body: two-column */}
@@ -33,20 +31,11 @@ export default function About() {
           {/* Left — bio */}
           <div className="flex flex-col gap-6">
             <p className="text-lg leading-relaxed text-gray-800 font-normal">
-              I'm a Computer Science student at UC Irvine (Intelligent Systems),
-              currently doing AI research at the Biointelligence Lab and BiasLab.
-              I love working full stack, and I'm drawn to the creative side of
-              building things — especially when design and engineering overlap.
-            </p>
-            <p className="text-sm leading-relaxed text-gray-500 font-light">
-              My main focus is using AI to solve real-world problems, with a strong
-              interest in data analysis and ethical innovation. I'm also open to the
-              diverse directions tech can take you.
-            </p>
-            <p className="text-sm leading-relaxed text-gray-500 font-light">
-              Outside of that — soccer, hiking, skiing, and trying restaurants
-              wherever I go. Bilingual in French and English.{' '}
-              <span className="text-gray-400">@sabrinasfoodtour on ig ;)</span>
+              I'm a Computer Science graduate from UC Irvine (Intelligent Systems)
+              and currently doing research at the Biointelligence Lab at UCI.
+              My work involves mapping peptide sequences into embeddings and
+              hyperdimensional space, using protein language models and graph
+              neural networks to build tools and data for our lab.
             </p>
 
             {/* Tags */}

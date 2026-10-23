@@ -18,6 +18,7 @@ export default function Navigation({ currentSection, onSectionChange }) {
     { id: 'about', label: 'About', icon: User },
     { id: 'projects', label: 'Projects', icon: Code },
     { id: 'experience', label: 'Experience', icon: Briefcase },
+    { id: 'research', label: 'Research', icon: Briefcase },
     { id: 'contact', label: 'Contact', icon: Mail }
   ];
 

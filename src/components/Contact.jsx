@@ -13,12 +13,9 @@ export default function Contact() {
       <div className="max-w-3xl mx-auto">
 
         <div className="flex items-center justify-between mb-6">
-          <h2 className="dm-serif" style={{ fontSize: '32px' }}>
-            Let's <em className="dm-serif-italic">connect.</em>
+          <h2 className="heading" style={{ fontSize: '32px' }}>
+            Let's <em className="heading-accent">connect.</em>
           </h2>
-          <p className="text-xs text-gray-400 font-light text-right max-w-[160px] leading-relaxed">
-            Open to research, internships, and good conversations.
-          </p>
         </div>
 
         <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
