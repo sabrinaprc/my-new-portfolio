@@ -4,12 +4,13 @@ const facts = [
   { label: "Based in",  value: "Irvine, CA" },
   { label: "School",    value: "UC Irvine — B.S. CS, Intelligent Systems, 2026 · Dean's Honor List ×6" },
   { label: "Labs",      value: "Biointelligence Lab & BiasLab, UCI" },
-  { label: "Focus",     value: "Computational biology, peptide ML" },
+  { label: "Focus",     value: "Computational biology, peptide ML, interpretable models" },
   { label: "Languages", value: "English, French" },
 ];
 
 const tags = [
-  "Machine Learning", "Hyperdimensional computing", "PyTorch", "Full-stack",
+  "Machine Learning", "Protein language models", "Graph neural networks",
+  "Hyperdimensional computing", "PyTorch",
 ];
 
 export default function About() {
@@ -33,9 +34,10 @@ export default function About() {
             <p className="text-lg leading-relaxed text-gray-800 font-normal">
               I'm a Computer Science graduate from UC Irvine (Intelligent Systems)
               and currently doing research at the Biointelligence Lab at UCI.
-              My work involves mapping peptide sequences into embeddings and
-              hyperdimensional space, using protein language models and graph
-              neural networks to build tools and data for our lab.
+              I build machine learning models that classify peptides by function,
+              using protein language models, graph neural networks, and
+              hyperdimensional computing to turn sequence data into something a
+              chemist can act on.
             </p>
 
             {/* Tags */}

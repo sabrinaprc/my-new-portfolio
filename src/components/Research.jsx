@@ -1,25 +1,50 @@
 import React from 'react';
+import { Github } from 'lucide-react';
 
 const research = [
   {
     lab: "Biointelligence Lab, UC Irvine",
-    period: "Apr 2026 — now",
-    title: "AMP/CPP classification",
-    description:
-      "Using data analysis and graph neural networks to extend AMP/CPP classification to new peptides, like stapled peptides.",
+    period: "Sep 2026 — now",
+    title: "Descriptor selection for antimicrobial activity",
+    points: [
+      "Retraining a published descriptor SVM on antimicrobial peptides.",
+      "Finding which sequence properties actually drive activity, so results point to features a chemist can design around.",
+    ],
     tags: [
-      { label: "AMP / CPP", accent: true },
+      { label: "Feature selection", accent: true },
+      { label: "SVM" },
+      { label: "Descriptors" },
+      { label: "Interpretability" },
+    ],
+  },
+  {
+    lab: "Biointelligence Lab, UC Irvine",
+    period: "Apr 2026 — now",
+    title: "Peptide function classification",
+    points: [
+      "Classifying peptides as antimicrobial, cell-penetrating, or pore-forming, including stapled peptides.",
+      "Two independent models per axis, so agreement between them is the evidence.",
+      "Ran a 318-peptide blood-brain-barrier cohort through the classifiers.",
+    ],
+    github: "https://github.com/sabrinaprc/amp-cpp-classifier",
+    tags: [
       { label: "ESM2", accent: true },
-      { label: "HDC" },
+      { label: "PepBERT", accent: true },
       { label: "GNN" },
+      { label: "SVM" },
+      { label: "HDC" },
+      { label: "BBBP" },
     ],
   },
   {
     lab: "BiasLab, UC Irvine",
     period: "Jun 2025 — Dec 2025",
     title: "HDEvent-Net",
-    description:
-      "Anomaly detection in surveillance video, submitted to DAC. I built the semantic attributes, analyzed the knowledge graph, and made the paper's figures.",
+    points: [
+      "Anomaly detection in surveillance video, submitted to DAC.",
+      "Built the semantic attributes and analyzed the knowledge graph.",
+      "Made the paper's figures.",
+    ],
     tags: [
       { label: "HDC", accent: true },
       { label: "Knowledge graphs" },
@@ -55,9 +80,11 @@ export default function Research() {
                 {item.title}
               </h3>
 
-              <p className="text-sm text-gray-500 leading-relaxed font-light">
-                {item.description}
-              </p>
+              <ul className="text-sm text-gray-500 leading-relaxed font-light list-disc pl-5 space-y-1">
+                {item.points.map((point) => (
+                  <li key={point}>{point}</li>
+                ))}
+              </ul>
 
               <div className="flex flex-wrap gap-1.5 mt-4">
                 {item.tags.map((tag) => (
@@ -77,6 +104,20 @@ export default function Research() {
                   </span>
                 ))}
               </div>
+
+              {item.github && (
+                <div className="flex gap-3 mt-4">
+                  <a
+                    href={item.github}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="flex items-center gap-2 px-4 py-2.5 rounded-xl text-sm font-semibold bg-gray-100 hover:bg-gray-200 text-gray-900 transition-colors"
+                  >
+                    <Github size={16} />
+                    GitHub
+                  </a>
+                </div>
+              )}
             </article>
           ))}
         </div>
